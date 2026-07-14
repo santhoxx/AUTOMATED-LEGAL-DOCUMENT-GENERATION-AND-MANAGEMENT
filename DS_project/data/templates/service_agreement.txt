@@ -1,0 +1,24 @@
+SERVICE AGREEMENT
+
+This Service Agreement (the "Agreement") is entered into as of {{START_DATE}} by and between:
+Client: {{PARTY_A}}, located at {{ADDRESS_A}}
+and
+Service Provider: {{PARTY_B}}, residing or located at {{ADDRESS_B}}.
+
+1. SCOPE OF SERVICES
+The Service Provider agrees to perform the consulting, engineering, or creative services described as: {{SCOPE_OF_SERVICES}}.
+
+2. FEES AND PAYMENTS
+The Client shall pay the Service Provider a service fee of {{FEES}} for deliverables completed in a professional and timely manner.
+
+3. TERM AND INTELLECTUAL PROPERTY
+This agreement runs for a term of {{DURATION}}. Upon final receipt of payments, all intellectual property rights in the deliverables shall transfer to the Client.
+
+4. INDEPENDENT CONTRACTOR
+The Service Provider is an independent contractor. Nothing in this Agreement shall create an employer-employee relationship or partnership.
+
+IN WITNESS WHEREOF, the parties have executed this Service Agreement.
+
+___________________________            ___________________________
+Client: {{PARTY_A}}                     Service Provider: {{PARTY_B}}
+Date:                                  Date:

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.title }} - Antigravity Legal AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4 animated-fade">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-extrabold mb-1">{{ document.title }}</h2>
+            <p class="text-muted small">Generated on {{ document.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        <div>
+            <a href="{{ url_for('document.edit_document', doc_id=document.id) }}" class="btn btn-outline-glass btn-sm me-2">
+                <i class="fa-solid fa-pen-to-square me-1"></i> Edit
+            </a>
+            <a href="{{ url_for('dashboard.home') }}" class="btn btn-outline-glass btn-sm">
+                <i class="fa-solid fa-chevron-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Document Viewer & Clause Explanations -->
+    <div class="col-lg-8 animated-fade">
+        <div class="card card-glass p-4 mb-4">
+            <h5 class="fw-bold mb-3 border-bottom border-secondary pb-2">
+                <i class="fa-solid fa-file-invoice text-indigo me-1"></i> Contract Text
+            </h5>
+            
+            <div class="contract-paragraphs">
+                {% set paragraphs = document.raw_text.split('\n') %}
+                {% set count = namespace(value=0) %}
+                
+                {% for p in paragraphs %}
+                    {% set p_stripped = p.strip() %}
+                    {% if p_stripped %}
+                        {% set count.value = count.value + 1 %}
+                        <div class="clause-block mb-3 p-3 rounded" style="background: rgba(255, 255, 255, 0.015); border: 1px solid rgba(255,255,255,0.03);">
+                            
+                            <!-- Determine if heading vs standard clause -->
+                            {% if p_stripped|length < 50 and (p_stripped == p_stripped|upper or 'AGREEMENT' in p_stripped or 'CONTRACT' in p_stripped) %}
+                                <h5 class="fw-bold text-light mb-2 text-indigo">{{ p_stripped }}</h5>
+                            {% else %}
+                                <p class="mb-2 text-light small" style="line-height: 1.6; text-align: justify;">{{ p_stripped }}</p>
+                                
+                                <!-- Show explain option for key clauses -->
+                                <div class="d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-sm btn-outline-glass text-indigo py-0.5 px-2.5 fs-7 explain-clause-btn" 
+                                            data-clause-id="{{ count.value }}" 
+                                            data-clause-title="Clause #{{ count.value }}" 
+                                            data-clause-text="{{ p_stripped }}">
+                                        <i class="fa-solid fa-circle-question me-1"></i> Explain Clause
+                                    </button>
+                                </div>
+                                
+                                <!-- Placeholder for inline explanations -->
+                                <div id="explanation-{{ count.value }}" class="d-none mt-2"></div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Document Details, Downloads & Summary -->
+    <div class="col-lg-4 animated-fade">
+        <!-- Download Block -->
+        <div class="card card-glass p-4 mb-4 text-center">
+            <h5 class="fw-bold mb-3 text-start">Export & Downloads</h5>
+            
+            <div class="row g-2">
+                <div class="col-6">
+                    <a href="{{ url_for('document.download', file_format='pdf', doc_id=document.id) }}" class="btn btn-danger w-100 py-2.5">
+                        <i class="fa-solid fa-file-pdf fs-5 d-block mb-1"></i> PDF Version
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a href="{{ url_for('document.download', file_format='docx', doc_id=document.id) }}" class="btn btn-info w-100 py-2.5 text-light">
+                        <i class="fa-solid fa-file-word fs-5 d-block mb-1"></i> Word Version
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metadata Info Block -->
+        <div class="card card-glass p-4 mb-4">
+            <h5 class="fw-bold mb-3">Extracted Metadata</h5>
+            <ul class="list-group list-group-flush bg-transparent small">
+                <li class="list-group-item bg-transparent text-light px-0 d-flex justify-content-between">
+                    <span class="text-muted">Agreement Type:</span>
+                    <strong>{{ document.agreement_type }}</strong>
+                </li>
+                <li class="list-group-item bg-transparent text-light px-0 d-flex justify-content-between">
+                    <span class="text-muted">Party A Name:</span>
+                    <strong>{{ document.party_a }}</strong>
+                </li>
+                <li class="list-group-item bg-transparent text-light px-0 d-flex justify-content-between">
+                    <span class="text-muted">Party B Name:</span>
+                    <strong>{{ document.party_b }}</strong>
+                </li>
+                <li class="list-group-item bg-transparent text-light px-0 d-flex justify-content-between">
+                    <span class="text-muted">Effective Date:</span>
+                    <strong>{{ document.start_date.strftime('%Y-%m-%d') if document.start_date else 'N/A' }}</strong>
+                </li>
+                <li class="list-group-item bg-transparent text-light px-0 d-flex justify-content-between">
+                    <span class="text-muted">Contract Duration:</span>
+                    <strong>{{ document.duration }}</strong>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SLM Summary Block -->
+        <div class="card card-glass p-4">
+            <h5 class="fw-bold mb-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-purple me-1"></i> AI Executive Summary
+            </h5>
+            <div class="text-muted small" style="line-height: 1.55;">
+                {{ document.summary | replace('\n', '<br>') | safe if document.summary else 'Summary is processing or unavailable.' }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

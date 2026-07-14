@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Legal AI Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card card-glass p-4 animated-fade">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-shield-halved fs-1 mb-3 text-indigo" style="color: #6366f1;"></i>
+                <h3 class="card-title fw-bold mb-1">Welcome Back</h3>
+                <p class="text-muted small mb-4">Securely access your legal document vault</p>
+                
+                <form action="{{ url_for('auth.login') }}" method="POST">
+                    <div class="mb-3 text-start">
+                        <label for="email" class="form-label text-muted small fw-medium">Email Address</label>
+                        <input type="email" class="form-control form-control-glass" id="email" name="email" placeholder="name@domain.com" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label for="password" class="form-label text-muted small fw-medium">Password</label>
+                        <input type="password" class="form-control form-control-glass" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-premium w-100 py-2.5 mb-3">Sign In</button>
+                </form>
+                
+                <div class="text-muted small">
+                    Don't have an account? <a href="{{ url_for('auth.register') }}" class="text-indigo" style="color: #a855f7;">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

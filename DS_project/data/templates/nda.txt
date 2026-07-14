@@ -1,0 +1,24 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement (the "Agreement") is entered into as of {{START_DATE}} (the "Effective Date"), by and between:
+Party A: {{PARTY_A}}, residing or located at {{ADDRESS_A}}
+and
+Party B: {{PARTY_B}}, residing or located at {{ADDRESS_B}}.
+
+1. CONFIDENTIAL INFORMATION
+"Confidential Information" refers to any proprietary information, trade secrets, software, designs, or financial data shared by one party ("Disclosing Party") with the other ("Receiving Party") for the term of {{DURATION}}.
+
+2. OBLIGATIONS OF RECEIVING PARTY
+The Receiving Party agrees to maintain the strict confidentiality of the shared information, use it solely for evaluating their mutual business relationship, and limit internal distribution to personnel with a strict need to know.
+
+3. EXCLUSIONS FROM CONFIDENTIALITY
+Confidential Information does not include info that: (a) becomes publicly known through no breach of this agreement; (b) is already in the receiving party's possession; or (c) is independently developed.
+
+4. TERM AND TERMINATION
+This agreement and the obligations of confidentiality shall remain binding for a period of {{DURATION}} from the Effective Date.
+
+IN WITNESS WHEREOF, the parties hereto have executed this Mutual NDA.
+
+___________________________            ___________________________
+For {{PARTY_A}}                         For {{PARTY_B}}
+Date:                                 Date:

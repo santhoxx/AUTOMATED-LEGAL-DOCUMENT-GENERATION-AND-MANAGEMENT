@@ -1,0 +1,27 @@
+RESIDENTIAL LEASE AGREEMENT
+
+This Residential Lease Agreement (the "Lease") is made and entered into on {{START_DATE}} by and between:
+Landlord: {{PARTY_A}}, located at {{ADDRESS_A}}
+and
+Tenant: {{PARTY_B}}, located at {{ADDRESS_B}}.
+
+1. PROPERTY ADDRESS
+The Landlord hereby leases to the Tenant the premises located at: {{ADDRESS_PROPERTY}} (the "Premises") for residential use only.
+
+2. TERM AND DURATION
+The term of this lease shall be for a duration of {{DURATION}}, commencing on {{START_DATE}}.
+
+3. RENT PAYMENT TERMS
+The Tenant agrees to pay a monthly rent of {{RENT_AMOUNT}} on the first day of each calendar month. Late payments shall incur a penalty fee of 5%.
+
+4. SECURITY DEPOSIT
+Upon execution of this Lease, the Tenant shall deposit the sum of {{SECURITY_DEPOSIT}} as security for any damages caused to the Premises during the lease term.
+
+5. MAINTENANCE AND UTILITIES
+The Tenant shall keep the Premises clean and sanitary. The Tenant is responsible for paying all utility bills, including water, gas, electricity, and internet.
+
+IN WITNESS WHEREOF, the parties have signed this Residential Lease.
+
+___________________________            ___________________________
+Landlord: {{PARTY_A}}                  Tenant: {{PARTY_B}}
+Date:                                  Date:

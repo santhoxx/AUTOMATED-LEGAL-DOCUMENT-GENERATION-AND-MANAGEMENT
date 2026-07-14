@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - Antigravity Legal AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4 animated-fade">
+    <div class="col-12">
+        <h2 class="fw-extrabold mb-1"><i class="fa-solid fa-user-shield text-indigo me-1"></i> System Administration</h2>
+        <p class="text-muted small">Global oversight of accounts, generated records, and conversational transactions</p>
+    </div>
+</div>
+
+<!-- Metrics row -->
+<div class="row g-3 mb-4 animated-fade">
+    <div class="col-md-4">
+        <div class="card card-glass p-3 h-100 text-center" style="border-left: 4px solid #6366f1;">
+            <div class="text-muted small fw-medium">Global Users</div>
+            <div class="fs-2 fw-bold mt-1 text-light">{{ stats.users_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-glass p-3 h-100 text-center" style="border-left: 4px solid #10b981;">
+            <div class="text-muted small fw-medium">Global Documents</div>
+            <div class="fs-2 fw-bold mt-1 text-light">{{ stats.docs_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-glass p-3 h-100 text-center" style="border-left: 4px solid #ec4899;">
+            <div class="text-muted small fw-medium">Global Chat Operations</div>
+            <div class="fs-2 fw-bold mt-1 text-light">{{ stats.chats_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 animated-fade">
+    <!-- User Management Table -->
+    <div class="col-lg-6">
+        <div class="card card-glass p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-users text-indigo me-1"></i> User Profiles</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover border-0 align-middle mb-0" style="--bs-table-bg: transparent;">
+                    <thead>
+                        <tr class="text-muted small" style="border-bottom: 1px solid var(--border-glass);">
+                            <th>Username</th>
+                            <th>Email Address</th>
+                            <th>Privilege</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                                <td>
+                                    <strong class="text-light">{{ u.username }}</strong>
+                                </td>
+                                <td class="small text-muted">{{ u.email }}</td>
+                                <td>
+                                    <span class="badge {% if u.role == 'Admin' %}bg-danger{% else %}bg-secondary{% endif %} p-1.5 fw-normal text-xs">
+                                        {{ u.role }}
+                                    </span>
+                                </td>
+                                <td class="small text-muted">{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Documents Table -->
+    <div class="col-lg-6">
+        <div class="card card-glass p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-file-contract text-purple me-1"></i> Recent Documents</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover border-0 align-middle mb-0" style="--bs-table-bg: transparent;">
+                    <thead>
+                        <tr class="text-muted small" style="border-bottom: 1px solid var(--border-glass);">
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Parties</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in recent_documents %}
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+                                <td>
+                                    <a href="{{ url_for('document.view_detail', doc_id=doc.id) }}" class="text-light text-decoration-none small fw-semibold">
+                                        {{ doc.title }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary p-1 text-xs fw-normal">{{ doc.agreement_type }}</span>
+                                </td>
+                                <td class="small text-muted">{{ doc.party_a }} vs {{ doc.party_b }}</td>
+                                <td class="small text-light">{{ doc.owner.username }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted small py-4">No documents created yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

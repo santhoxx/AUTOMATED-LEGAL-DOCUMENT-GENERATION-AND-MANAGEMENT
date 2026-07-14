@@ -1,0 +1,24 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement (the "Agreement") is made effective as of {{START_DATE}}, by and between:
+Employer: {{PARTY_A}}, located at {{ADDRESS_A}}
+and
+Employee: {{PARTY_B}}, residing at {{ADDRESS_B}}.
+
+1. POSITION AND DUTIES
+The Employee is hired for the position of {{JOB_TITLE}}. The Employee agrees to perform all duties associated with this role in a professional and diligent manner.
+
+2. COMPENSATION AND BENEFITS
+The Employer shall pay the Employee a salary of {{SALARY}} per month, payable in accordance with the Employer's standard payroll cycles, subject to applicable tax withholdings.
+
+3. TERM AND DURATION
+This agreement shall commence on {{START_DATE}} and remain in effect for a term of {{DURATION}} or until terminated in accordance with Section 4.
+
+4. TERMINATION RULES
+Either party may terminate this agreement at any time, with or without cause, by providing thirty (30) days written notice to the other party.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+___________________________            ___________________________
+For {{PARTY_A}} (Employer)             For {{PARTY_B}} (Employee)
+Date:                                  Date:

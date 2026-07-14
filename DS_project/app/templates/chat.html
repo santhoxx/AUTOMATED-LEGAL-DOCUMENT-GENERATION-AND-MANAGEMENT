@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Legal AI Assistant - Antigravity Legal AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animated-fade">
+    <div class="col-lg-9">
+        <div class="card card-glass p-4">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fa-solid fa-robot fs-2 text-indigo me-2"></i>
+                <div>
+                    <h4 class="fw-bold mb-0">Autonomous Legal Assistant</h4>
+                    <p class="text-muted small mb-0">Draft agreements, query saved documents, or analyze legal concepts conversationally</p>
+                </div>
+            </div>
+            
+            <!-- Chat Logs Container -->
+            <div id="chat-messages" class="chat-container mb-3">
+                <!-- Welcome Message -->
+                <div class="chat-message agent">
+                    🤖 Hello! I am your AI Legal Assistant. You can describe contracts you want to create (e.g. "Draft a service contract between Google and John for 2 years starting tomorrow"), or ask general questions about clauses like Indemnification, Force Majeure, etc.
+                </div>
+                
+                <!-- History loop -->
+                {% for log in chat_history %}
+                    <div class="chat-message user">
+                        {{ log.message }}
+                    </div>
+                    <div class="chat-message agent">
+                        <!-- Convert newlines to breaks -->
+                        {{ log.response | replace('\n', '<br>') | safe }}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Prompt Suggestion Chips -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-sm btn-outline-glass text-indigo suggestion-chip" onclick="useSuggestion(this)">
+                    Draft an NDA for Jane and Mark for 2 years
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-glass text-indigo suggestion-chip" onclick="useSuggestion(this)">
+                    Generate a Rental Agreement for Jane & Mark
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-glass text-indigo suggestion-chip" onclick="useSuggestion(this)">
+                    Explain Indemnification Clause
+                </button>
+            </div>
+            
+            <!-- Input Form -->
+            <form id="chat-form" class="input-group">
+                <input type="text" id="chat-input" class="form-control form-control-glass py-3" placeholder="Describe the document you want to draft or ask a question..." required autocomplete="off">
+                <button type="submit" class="btn btn-premium px-4">
+                    Send <i class="fa-solid fa-paper-plane ms-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script>
+    function useSuggestion(button) {
+        const input = document.getElementById("chat-input");
+        const form = document.getElementById("chat-form");
+        if (input && form) {
+            input.value = button.textContent.trim();
+            // Trigger submit programmatically
+            form.dispatchEvent(new Event('submit'));
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,201 @@
+/* Premium Legal Doc Gen - Modern CSS Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    /* Bootstrap 5 Native Dark Mode Variable Overrides */
+    --bs-body-color: #f3f4f6;
+    --bs-secondary-color: #d1d5db;
+    --bs-tertiary-color: #9ca3af;
+    --bs-heading-color: #ffffff;
+    --bs-dark-text-emphasis: #ffffff;
+    --bs-primary-text-emphasis: #ffffff;
+    --bs-secondary-text-emphasis: #d1d5db;
+
+    /* Antigravity Custom Variables */
+    --bg-primary: #0b0f19;
+    --bg-secondary: #111827;
+    --bg-glass: rgba(17, 24, 39, 0.65);
+    --border-glass: rgba(255, 255, 255, 0.07);
+    --text-primary: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-indigo: #6366f1;
+    --accent-purple: #a855f7;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--bg-primary);
+    background-image:
+        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Glassmorphic Navbar */
+.navbar-custom {
+    background: rgba(11, 15, 25, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1rem 1.5rem;
+}
+
+.navbar-brand-custom {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Base Cards */
+.card-glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.card-glass:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Dashboard Summary Cards */
+.stat-card {
+    border-left: 4px solid var(--accent-indigo);
+}
+
+/* Buttons */
+.btn-premium {
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: var(--transition);
+}
+
+.btn-premium:hover {
+    opacity: 0.95;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    transform: scale(1.02);
+}
+
+.btn-outline-glass {
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-outline-glass:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-primary);
+}
+
+/* Form Styles */
+.form-control-glass {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+    transition: var(--transition) !important;
+}
+
+.form-control-glass:focus {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: var(--accent-indigo) !important;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Chat Assistant specific layouts */
+.chat-container {
+    height: 60vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-glass);
+    padding: 1.5rem;
+}
+
+.chat-message {
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    max-width: 75%;
+}
+
+.chat-message.user {
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    margin-left: auto;
+}
+
+.chat-message.agent {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    margin-right: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animated-fade {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.monospace-view {
+    font-family: 'JetBrains Mono', monospace;
+    background: #090c15;
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #e2e8f0;
+    line-height: 1.6;
+    overflow-x: auto;
+}
